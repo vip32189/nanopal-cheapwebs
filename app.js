@@ -18,6 +18,10 @@ function previewMarkup(project) {
   return `<div class="preview-strip" aria-label="Previsualización de ${project.title}">${project.images.map((image, imageIndex) => `<span class="preview-frame"><img src="./public/images/examples/${image}" alt="Captura ${imageIndex + 1} de ${project.title}" loading="lazy"><span class="preview-label">Ver proyecto</span></span>`).join('')}</div>`;
 }
 
+function galleryMarkup(project) {
+  return `<div class="expanded-gallery" aria-label="Capturas ampliadas de ${project.title}">${project.images.map((image, imageIndex) => `<figure><img src="./public/images/examples/${image}" alt="Captura ampliada ${imageIndex + 1} de ${project.title}" loading="lazy"><figcaption>Vista ${String(imageIndex + 1).padStart(2, '0')}</figcaption></figure>`).join('')}</div>`;
+}
+
 function projectMarkup(project, index) {
   return `<article class="project-card reveal" data-project="${index}">
     <button class="project-toggle" type="button" aria-expanded="false" aria-controls="project-panel-${index}">
@@ -27,7 +31,9 @@ function projectMarkup(project, index) {
     </button>
     <div class="project-panel" id="project-panel-${index}">
       <div class="project-panel-inner">
-        <div class="project-description"><strong>Qué resuelve</strong>${project.description}<div class="project-actions"><a class="button button-primary" href="${project.url}" target="_blank" rel="noopener noreferrer">Ver ejemplo <span aria-hidden="true">↗</span></a><a class="button button-secondary" href="${whatsappMessage(`Hola, vi el ejemplo “${project.title}” de NanoPal y quiero preguntar por una página web parecida.`)}" target="_blank" rel="noopener noreferrer">Preguntar por este ejemplo <span aria-hidden="true">↗</span></a></div></div>
+        <div class="project-description"><strong>Qué resuelve</strong>${project.description}</div>
+        ${galleryMarkup(project)}
+        <div class="project-actions"><a class="button button-primary" href="${project.url}" target="_blank" rel="noopener noreferrer">Ver ejemplo <span aria-hidden="true">↗</span></a><a class="button button-secondary" href="${whatsappMessage(`Hola, vi el ejemplo “${project.title}” de NanoPal y quiero preguntar por una página web parecida.`)}" target="_blank" rel="noopener noreferrer">Preguntar por este ejemplo <span aria-hidden="true">↗</span></a></div>
       </div>
     </div>
   </article>`;
