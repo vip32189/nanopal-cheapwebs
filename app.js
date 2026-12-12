@@ -1,4 +1,4 @@
-const whatsappNumber = '5731895163777';
+const whatsappNumber = '573189516377';
 const screenshot = './public/images/sancor-preview.webp';
 
 const projects = [
